@@ -3,72 +3,125 @@
 }
 
 :root {
-	color-scheme: light;
 	font-family: Arial, Helvetica, sans-serif;
-	color: #202a35;
-	background: #f3f7fa;
+	color: #171717;
+	background: #fff;
 }
 
 body {
-	max-width: 1100px;
-	margin: 2rem auto;
+	width: min(100%, 1100px);
+	min-height: 100vh;
+	margin: 0 auto;
+	border: 1px solid #aaa;
+	display: flex;
+	flex-direction: column;
 	background: #fff;
-	border: 3px solid steelblue;
-	box-shadow: 0 4px 18px rgb(0 0 0 / 10%);
 }
 
 .site-header {
+	min-height: 96px;
 	display: flex;
 	align-items: center;
-	gap: 1rem;
-	padding: 1rem 1.5rem;
-	background: linear-gradient(30deg, lightsteelblue, #fff 55%, lightsteelblue);
-	border-bottom: 3px solid steelblue;
+	gap: 1.2rem;
+	padding: 0.8rem 2rem;
+	background: linear-gradient(110deg, #f8fbff 0%, #d7e3f1 45%, #b8cce4 100%);
 }
 
-.site-header img {
-	width: 64px;
-	height: auto;
+.brand-mark {
+	flex: 0 0 auto;
+	display: block;
+	width: 78px;
+	height: 72px;
 }
 
-h1 {
+.brand-mark img {
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: contain;
+}
+
+.brand-copy p {
 	margin: 0;
+}
+
+.brand-name {
 	color: steelblue;
-	font-size: clamp(1.7rem, 4vw, 2.5rem);
+	font-family: Impact, "Arial Narrow", sans-serif;
+	font-size: 2rem;
+	font-style: italic;
+	font-weight: 900;
+	line-height: 1;
+	text-transform: uppercase;
+}
+
+.tagline {
+	margin-top: 0.45rem !important;
+	font-size: 1.3rem;
+	font-weight: 700;
+}
+
+.site-nav {
+	min-height: 44px;
+	background: steelblue;
+}
+
+.site-nav ul {
+	min-height: 44px;
+	margin: 0;
+	padding: 0 1.5rem;
+	list-style: none;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 1rem;
+}
+
+.site-nav a {
+	color: #fff;
+	font-size: 0.9rem;
+	font-weight: 700;
+	text-decoration: none;
+	white-space: nowrap;
+}
+
+.site-nav a span {
+	margin-left: 0.2rem;
+	font-size: 0.75em;
+}
+
+.site-nav .nav-featured {
+	padding: 0.3rem 0.75rem;
+	border: 2px solid #fff;
+	border-radius: 0.65rem;
 }
 
 main {
-	padding: 1.5rem;
+	flex: 1;
+	display: grid;
+	grid-template-columns: minmax(0, 1.85fr) minmax(250px, 1fr);
+	align-items: start;
+	gap: 1.35rem;
+	padding: 0.8rem 1.5rem 0.85rem;
 }
 
-.intro {
-	margin: 0 0 1rem;
+.counter h1 {
+	margin: 0 0 0.35rem;
+	color: #8d0000;
+	font-size: 1.4rem;
+	text-align: center;
 }
 
 .table-wrap {
 	width: 100%;
 	overflow-x: auto;
+	border: 2px solid #303030;
 }
 
 table {
 	width: 100%;
 	border-collapse: collapse;
-	font-size: 1rem;
-}
-
-caption {
-	padding: 0.75rem;
-	color: #244b6b;
-	font-size: 1.15rem;
-	font-weight: 700;
-	text-align: left;
-}
-
-th,
-td {
-	padding: 0.7rem 0.85rem;
-	border: 1px solid #b7c8d6;
-	text-align: left;
+	font-size: 0.9rem;
 }
 
 thead {
@@ -76,31 +129,87 @@ thead {
 	color: #fff;
 }
 
+th,
+td {
+	padding: 0.2rem 0.55rem;
+	text-align: left;
+	line-height: 1.35;
+}
+
 thead th {
 	font-weight: 700;
+	white-space: nowrap;
 }
 
 tbody th {
 	width: 18%;
-	color: #244b6b;
 	font-weight: 700;
+	vertical-align: top;
 }
 
-tbody tr:nth-child(even) {
-	background: #f0f6fa;
+tbody td:nth-of-type(1) {
+	width: 40%;
 }
 
-tbody tr:hover {
-	background: #e1edf5;
-}
-
-tbody td:last-child {
-	font-variant-numeric: tabular-nums;
+tbody td:nth-of-type(2) {
+	width: 28%;
 	white-space: nowrap;
 }
 
+tbody td:last-child,
+thead th:last-child {
+	text-align: right;
+	white-space: nowrap;
+}
+
+.resources {
+	margin-top: 0.1rem;
+	padding: 0.8rem 1rem 0.65rem;
+	border: 2px solid #4d94cf;
+	border-radius: 1.25rem;
+}
+
+.resources h2 {
+	margin: 0 0 0.45rem;
+	color: #8d0000;
+	font-size: 1.3rem;
+	text-align: center;
+}
+
+.resources ul {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.resources li {
+	margin: 0.15rem 0;
+}
+
+.resources a {
+	display: flex;
+	align-items: center;
+	gap: 0.65rem;
+	color: steelblue;
+	font-size: 0.88rem;
+	font-weight: 700;
+	text-decoration: underline;
+	white-space: nowrap;
+}
+
+.resource-icon {
+	flex: 0 0 1.45rem;
+	width: 1.45rem;
+	color: #333;
+	font-size: 1.15rem;
+	text-align: center;
+	text-decoration: none;
+	filter: grayscale(1);
+}
+
 footer {
-	padding: 0.85rem;
+	min-height: 44px;
+	padding: 0.8rem;
 	background: steelblue;
 	color: #fff;
 	text-align: center;
@@ -108,99 +217,64 @@ footer {
 
 footer p {
 	margin: 0;
+	font-size: 0.8rem;
 }
 
-@media (max-width: 600px) {
-	body {
-		margin: 0;
-		border-width: 0;
-	}
-
+@media (max-width: 700px) {
 	.site-header {
-		padding: 0.85rem 1rem;
+		min-height: 82px;
+		padding: 0.6rem 1rem;
 	}
 
-	.site-header img {
-		width: 48px;
+	.brand-mark {
+		width: 60px;
+		height: 58px;
+	}
+
+	.brand-name {
+		font-size: 1.65rem;
+	}
+
+	.tagline {
+		font-size: 1rem;
+	}
+
+	.site-nav ul {
+		padding: 0.6rem 0.8rem;
+		justify-content: center;
+		flex-wrap: wrap;
 	}
 
 	main {
+		grid-template-columns: 1fr;
 		padding: 1rem;
 	}
 
-	.table-wrap {
-		overflow: visible;
+	.resources {
+		width: 100%;
+	}
+}
+
+@media (max-width: 520px) {
+	.site-nav ul {
+		justify-content: flex-start;
+		gap: 0.65rem 1rem;
 	}
 
-	table,
-	tbody {
-		display: block;
-		width: 100%;
+	.site-nav a {
+		font-size: 0.82rem;
 	}
 
 	table {
-		font-size: 0.95rem;
+		font-size: 0.8rem;
 	}
 
-	thead {
-		position: absolute;
-		width: 1px;
-		height: 1px;
-		padding: 0;
-		margin: -1px;
-		overflow: hidden;
-		clip: rect(0, 0, 0, 0);
-		white-space: nowrap;
-		border: 0;
+	th,
+	td {
+		padding: 0.25rem 0.35rem;
 	}
 
-	caption {
-		padding: 0.5rem 0;
-	}
-
-	tbody tr {
-		display: grid;
-		grid-template-columns: minmax(7rem, 0.8fr) minmax(0, 1.5fr);
-		margin: 0 0 0.85rem;
-		border: 1px solid #b7c8d6;
-		border-radius: 0.35rem;
-		overflow: hidden;
-	}
-
-	tbody th,
-	tbody td {
-		width: auto;
-		padding: 0.55rem 0.65rem;
-		border: 0;
-		border-bottom: 1px solid #d5e0e8;
-	}
-
-	tbody th {
-		grid-column: 1 / -1;
-		background: #e5eff6;
-	}
-
-	tbody td::before {
-		content: attr(data-label);
-		display: block;
-		margin-bottom: 0.15rem;
-		color: #536979;
-		font-size: 0.75rem;
-		font-weight: 700;
-		text-transform: uppercase;
-		letter-spacing: 0.03em;
-	}
-
-	tbody td:nth-of-type(1) {
-		grid-column: 1;
-	}
-
-	tbody td:nth-of-type(2) {
-		grid-column: 2;
-	}
-
-	tbody td:last-child {
-		grid-column: 1 / -1;
-		border-bottom: 0;
+	.resources a {
+		white-space: normal;
 	}
 }
